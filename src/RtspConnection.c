@@ -1089,7 +1089,13 @@ int performRtspHandshake(PSERVER_INFORMATION serverInfo) {
 
         if ((StreamConfig.supportedVideoFormats & VIDEO_FORMAT_MASK_PYROWAVE) && (serverInfo->serverCodecModeSupport & SCM_PYROWAVE)) {
             // PyroWave carries no SDP media line; select it purely on mutual client/server capability.
-            if ((serverInfo->serverCodecModeSupport & SCM_PYROWAVE_444) && (StreamConfig.supportedVideoFormats & VIDEO_FORMAT_PYROWAVE_444)) {
+            if ((serverInfo->serverCodecModeSupport & SCM_PYROWAVE10_444) && (StreamConfig.supportedVideoFormats & VIDEO_FORMAT_PYROWAVE10_444)) {
+                NegotiatedVideoFormat = VIDEO_FORMAT_PYROWAVE10_444;
+            }
+            else if ((serverInfo->serverCodecModeSupport & SCM_PYROWAVE10_420) && (StreamConfig.supportedVideoFormats & VIDEO_FORMAT_PYROWAVE10_420)) {
+                NegotiatedVideoFormat = VIDEO_FORMAT_PYROWAVE10_420;
+            }
+            else if ((serverInfo->serverCodecModeSupport & SCM_PYROWAVE_444) && (StreamConfig.supportedVideoFormats & VIDEO_FORMAT_PYROWAVE_444)) {
                 NegotiatedVideoFormat = VIDEO_FORMAT_PYROWAVE_444;
             }
             else {
